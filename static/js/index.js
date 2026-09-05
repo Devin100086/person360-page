@@ -800,16 +800,38 @@ function initAblationViewer(root) {
   updateViewer();
 }
 
-function initVideoComparisons() {
-  document.querySelectorAll("[data-video-comparison]").forEach(function (root) {
-    initVideoComparison(root);
+function initWhenVisible(selector, initializer) {
+  const roots = Array.from(document.querySelectorAll(selector));
+
+  if (!("IntersectionObserver" in window)) {
+    roots.forEach(initializer);
+    return;
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) {
+        return;
+      }
+
+      observer.unobserve(entry.target);
+      initializer(entry.target);
+    });
+  }, {
+    rootMargin: "500px 0px"
+  });
+
+  roots.forEach(function (root) {
+    observer.observe(root);
   });
 }
 
+function initVideoComparisons() {
+  initWhenVisible("[data-video-comparison]", initVideoComparison);
+}
+
 function initAblationViewers() {
-  document.querySelectorAll("[data-ablation-viewer]").forEach(function (root) {
-    initAblationViewer(root);
-  });
+  initWhenVisible("[data-ablation-viewer]", initAblationViewer);
 }
 
 function updateScrollUI() {
