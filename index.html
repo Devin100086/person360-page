@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="title"
+    content="Person360: Diffusion-Guided 3D Gaussian Splatting for Static 360-Degree Portrait Reconstruction">
+  <meta name="description"
+    content="Project page for Person360, a diffusion-guided 3D Gaussian Splatting framework for static 360-degree portrait reconstruction in real scenes.">
+  <meta name="keywords"
+    content="3D Gaussian Splatting, 360-degree portrait reconstruction, diffusion prior, free-viewpoint rendering, panoramic portraits">
+  <meta name="author" content="Anonymous Authors">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Person360 Project Page">
+  <meta property="og:title" content="Person360">
+  <meta property="og:description"
+    content="Diffusion-guided 3D Gaussian Splatting for static 360-degree portrait reconstruction in real scenes.">
+  <meta property="og:image" content="static/images/person360/teaser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Person360">
+  <meta name="twitter:description"
+    content="Diffusion-guided 3D Gaussian Splatting for static 360-degree portrait reconstruction in real scenes.">
+  <meta name="twitter:image" content="static/images/person360/teaser.jpg">
+  <meta name="citation_title"
+    content="Person360: Diffusion-Guided 3D Gaussian Splatting for Static 360-Degree Portrait Reconstruction">
+  <meta name="citation_author" content="Anonymous Authors">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="ACM Transactions on Graphics">
+  <meta name="theme-color" content="#0d3b66">
+  <title>Person360 | Academic Project Page</title>
+
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/index.js"></script>
+</head>
+
+<body>
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <header class="site-nav" data-site-nav>
+    <div class="container is-max-desktop nav-shell">
+      <a class="nav-brand" href="#main-content" aria-label="Go to Person360 homepage">
+        <img class="nav-brand-logo" src="static/images/person360/logo.png" alt="Person360" loading="eager">
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Experiments</a>
+        <a href="#viewer">Viewer</a>
+      </nav>
+
+      <a class="nav-cta" href="#results">See Comparisons</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero person360-hero">
+      <div class="hero-atmosphere" aria-hidden="true">
+        <span class="hero-orb hero-orb-a"></span>
+        <span class="hero-orb hero-orb-b"></span>
+        <span class="hero-orb hero-orb-c"></span>
+        <span class="hero-grid"></span>
+      </div>
+
+      <div class="hero-body">
+        <div class="container is-max-desktop hero-layout">
+          <div class="hero-copy-block">
+            <p class="hero-kicker">360-degree Portrait Reconstruction</p>
+            <img class="hero-logo" src="static/images/person360/logo.png" alt="Person360 logo" loading="eager">
+            <h1 class="title publication-title">Person360: Diffusion-Guided 3D Gaussian Splatting for Static
+              360-Degree Portrait Reconstruction</h1>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Cunqi Wu, Minhao Lin, Jianchao Wang, Peng Zhou, Jie Qin</span>
+            </div>
+
+            <div class="quick-nav hero-quick-nav">
+              <a class="quick-resource quick-resource-code" href="#" aria-label="Code repository">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.26c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.74.08-.74 1.2.08 1.84 1.23 1.84 1.23 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.53.12-3.18 0 0 1-.32 3.3 1.23a11.47 11.47 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.65 1.65.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.61-5.48 5.91.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.83.58A12 12 0 0 0 12 .3Z" />
+                </svg>
+                <span>Code</span>
+              </a>
+              <a class="quick-resource quick-resource-video" href="#demo">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3 6.75A2.75 2.75 0 0 1 5.75 4h8.5A2.75 2.75 0 0 1 17 6.75v1.09l3.42-2.05A1.1 1.1 0 0 1 22 6.73v10.54a1.1 1.1 0 0 1-1.58.94L17 16.16v1.09A2.75 2.75 0 0 1 14.25 20h-8.5A2.75 2.75 0 0 1 3 17.25V6.75Zm7.9 2.35a.8.8 0 0 0-1.2.69v4.42a.8.8 0 0 0 1.2.69l3.68-2.21a.8.8 0 0 0 0-1.38L10.9 9.1Z" />
+                </svg>
+                <span>Video</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section teaser-section" id="overview">
+      <div class="container is-max-desktop">
+        <div class="section-heading demo-heading" id="demo">
+          <p class="section-label">Overview</p>
+          <h2 class="title is-3">Demo</h2>
+        </div>
+        <figure class="showcase-frame demo-video-frame">
+          <video autoplay muted loop playsinline controls preload="metadata" aria-label="Person360 demo video">
+            <source src="static/videos/demo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </figure>
+        <div class="section-heading teaser-abstract-heading" id="abstract">
+          <p class="section-label">Overview</p>
+          <h2 class="title is-3">Abstract</h2>
+        </div>
+        <figure class="showcase-frame abstract-teaser-frame">
+          <img src="static/images/person360/teaser.jpg" alt="Teaser image for Person360" loading="eager">
+        </figure>
+        <div class="content abstract-copy teaser-abstract">
+          Static 360-degree portrait reconstruction enables immersive free-viewpoint viewing of real human-centered
+          scenes.
+          However, directly applying 3D Gaussian Splatting (3DGS) to such captures often produces blurred facial details
+          due to
+          subtle facial motion, while exposure changes introduce cross-view appearance drift. We present Person360, a
+          diffusion-guided 3DGS framework that injects a scene-adaptive portrait prior into panoramic reconstruction.
+          Person360
+          first builds artifact-to-clean training pairs from a sparse 3DGS initialization and additional close-up
+          portrait views,
+          then fine-tunes a single-step diffusion model with identity-anchored reference conditioning. During
+          reconstruction, the
+          fine-tuned model provides iterative edit supervision that is refreshed according to the current 3DGS state,
+          preventing
+          fixed pseudo-targets from corrupting early geometry. To further stabilize real-scene optimization, we decouple
+          low-frequency appearance variation from intrinsic scene appearance using a bilateral appearance residual field
+          and
+          SfM-anchored sparse depth regularization. We also collect a real-world panoramic portrait dataset with 13
+          scenes both
+          single-person and multi-person settings, and build companion desktop software and mobile application for
+          collecting
+          close-up camera poses and viewing the scene on mobile devices. Experiments show that Person360 improves facial
+          sharpness, portrait quality, and cross-view consistency over representative baselines. The code and dataset
+          will be open
+          source.
+        </div>
+
+        <div class="teaser-highlights">
+          <div class="insight-card compact-card contributions-card">
+            <h3>Our Contributions</h3>
+            <ul class="plain-list contributions-list">
+              <li>We propose a scene-adaptive, reference-conditioned portrait restoration prior that is learned from
+                degraded renderings
+                produced by sparse 3DGS initialization and paired real observations, enabling portrait- and
+                scene-specific facial detail
+                recovery.</li>
+              <li>We introduce an iterative render-edit-refresh optimization strategy that updates diffusion-generated
+                portrait
+                supervision according to the current 3DGS state, avoiding the error accumulation caused by fixed edited
+                pseudo targets.
+              </li>
+              <li>We develop an environment-decoupled appearance regularization module that combines per-view
+                bilateral-grid correction
+                with SfM-anchored sparse depth constraints to suppress exposure-induced appearance drift and stabilize
+                scene geometry in
+                real panoramic captures.</li>
+              <li>We collect a real-world panoramic portrait dataset with 13 scenes that cover both single-person and
+                multi-person
+                settings, providing a practical benchmark for evaluating both scene-level reconstruction quality and
+                portrait-detail
+                fidelity in static 360-degree capture settings.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="container is-max-desktop">
+        <div class="section-heading">
+          <p class="section-label">Method</p>
+          <h2 class="title is-3">Method</h2>
+        </div>
+
+        <div class="figure-gallery method-gallery">
+          <figure class="figure-card method-hero-card">
+            <img src="static/images/person360/pipeline.jpg" alt="Pipeline figure" loading="lazy">
+            <figcaption>Overview of Person360. Person360 primarily comprises three key modules: (1) a scene-specific
+              diffusion prior
+              learning module that constructs artifact-clean training pairs and fine-tunes a
+              reference-guided diffusion model for portrait restoration; (2) an iterative edit prior injection module
+              that refreshes close-up portrait supervision and progressively distills
+              sharper facial details into 3DGS; and (3) an environment-decoupled appearance regularization module
+              that combines bilateral-grid appearance correction with SfM-anchored sparse depth
+              supervision to suppress appearance drift and stabilize geometry.</figcaption>
+          </figure>
+          <figure class="figure-card method-secondary-card method-motivation-card">
+            <img src="static/images/person360/motivation.jpg" alt="Motivation figure" loading="lazy">
+            <figcaption>Motivation of Person360. Direct 3DGS optimization on real 360-degree
+              portrait captures is prone to blurry face reconstruction under subtle facial
+              motion and view-dependent appearance changes. By injecting diffusion-
+              guided portrait refinement into the optimization loop, Person360 provides
+              cleaner supervision and recovers sharper facial details.
+            </figcaption>
+          </figure>
+          <figure class="figure-card method-secondary-card method-refine-card">
+            <img src="static/images/person360/finetune.jpg" alt="Fine-tuning figure" loading="lazy">
+            <figcaption>Scene-adaptive diffusion fine-tuning. Artifact renderings from a
+              sparse 3DGS initialization are paired with real target images, while a clean
+              reference portrait from another real view is introduced into a single-step
+              diffusion model to provide cross-view portrait guidance. Fine-tuning the
+              U-Net together with LoRA- and zero-conv-based decoder adaptation learns
+              a scene-specific portrait restoration prior for degraded panoramic portraits.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="container is-max-desktop">
+        <div class="section-heading">
+          <p class="section-label">Quantitative Experiments</p>
+          <h2 class="title is-3">Quantitative Results</h2>
+        </div>
+
+        <div class="results-copy">
+          <p>
+            Quantitative comparison on 360-degree portrait scenes. Person360 improves both scene-level fidelity and
+            local portrait
+            quality across single-person and multi-person settings. Left/right denote single-/multi-person scenes.
+          </p>
+        </div>
+
+        <div class="table-shell">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th rowspan="2">Model</th>
+                <th colspan="5">Single-person scenes</th>
+                <th colspan="5">Multi-person scenes</th>
+              </tr>
+              <tr>
+                <th>SSIM ↑</th>
+                <th>PSNR ↑</th>
+                <th>LPIPS ↓</th>
+                <th>CLIB-FIQA ↑</th>
+                <th>NIQE ↓</th>
+                <th>SSIM ↑</th>
+                <th>PSNR ↑</th>
+                <th>LPIPS ↓</th>
+                <th>CLIB-FIQA ↑</th>
+                <th>NIQE ↓</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>3DGS</td>
+                <td>0.781</td>
+                <td>23.879</td>
+                <td>0.234</td>
+                <td>0.293</td>
+                <td>11.991</td>
+                <td>0.756</td>
+                <td>23.116</td>
+                <td>0.252</td>
+                <td>0.278</td>
+                <td>12.384</td>
+              </tr>
+              <tr>
+                <td>FastGS</td>
+                <td>0.773</td>
+                <td>24.996</td>
+                <td>0.274</td>
+                <td>0.284</td>
+                <td>13.102</td>
+                <td>0.747</td>
+                <td>24.059</td>
+                <td>0.293</td>
+                <td>0.267</td>
+                <td>13.412</td>
+              </tr>
+              <tr>
+                <td>Speedy-Splat</td>
+                <td>0.784</td>
+                <td>24.931</td>
+                <td>0.254</td>
+                <td>0.283</td>
+                <td>12.877</td>
+                <td>0.758</td>
+                <td>24.044</td>
+                <td>0.274</td>
+                <td>0.270</td>
+                <td>13.037</td>
+              </tr>
+              <tr>
+                <td>GaussianEditor</td>
+                <td>0.793</td>
+                <td>24.308</td>
+                <td>0.216</td>
+                <td>0.298</td>
+                <td>11.874</td>
+                <td>0.766</td>
+                <td>23.369</td>
+                <td>0.231</td>
+                <td>0.281</td>
+                <td>12.169</td>
+              </tr>
+              <tr>
+                <td>Difix3D</td>
+                <td>0.778</td>
+                <td>24.106</td>
+                <td>0.199</td>
+                <td>0.289</td>
+                <td>12.655</td>
+                <td>0.745</td>
+                <td>23.267</td>
+                <td>0.222</td>
+                <td>0.278</td>
+                <td>13.087</td>
+              </tr>
+              <tr>
+                <td>4DGS</td>
+                <td>0.606</td>
+                <td>19.979</td>
+                <td>0.358</td>
+                <td>0.302</td>
+                <td>13.013</td>
+                <td>0.538</td>
+                <td>18.346</td>
+                <td>0.413</td>
+                <td>0.290</td>
+                <td>13.146</td>
+              </tr>
+              <tr>
+                <td>Deformable-GS</td>
+                <td>0.706</td>
+                <td>21.878</td>
+                <td>0.233</td>
+                <td>0.309</td>
+                <td>12.544</td>
+                <td>0.687</td>
+                <td>21.117</td>
+                <td>0.250</td>
+                <td>0.288</td>
+                <td>12.847</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Person360</td>
+                <td>0.809</td>
+                <td>25.033</td>
+                <td>0.198</td>
+                <td>0.315</td>
+                <td>11.885</td>
+                <td>0.787</td>
+                <td>24.173</td>
+                <td>0.215</td>
+                <td>0.296</td>
+                <td>12.446</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="result-videos">
+          <div class="section-heading mini-heading">
+            <p class="section-label">Qualitative Experiments</p>
+            <h3 class="title is-4">Qualitative Results</h3>
+          </div>
+
+          <div class="comparison-subsections">
+            <article class="comparison-subsection">
+              <div class="comparison-subsection-heading">
+                <p class="comparison-subsection-label">Static Baselines</p>
+                <h4>Static Method Comparisons</h4>
+              </div>
+
+              <div class="comparison-explorer" data-video-comparison data-comparison-group="static"
+                data-default-scene="scene1">
+                <div class="comparison-topbar comparison-topbar-centered">
+                  <div class="comparison-tabs" data-scene-tabs role="tablist"
+                    aria-label="Select static comparison scene"></div>
+                </div>
+
+                <div class="comparison-toolbar">
+                  <div class="comparison-toolbar-copy">
+                    <p class="comparison-eyebrow">Left half: baseline</p>
+                    <p class="comparison-instruction" hidden>Drag the center divider to reveal more or less of each
+                      method.
+                      The viewer keeps the source video's original aspect ratio.</p>
+                  </div>
+                  <div class="comparison-method-tabs" data-method-tabs role="tablist"
+                    aria-label="Select static baseline method">
+                  </div>
+                </div>
+
+                <div class="video-compare-shell showcase-frame" data-compare-shell
+                  aria-label="Static video comparison viewer">
+                  <video class="compare-video compare-video-left" data-compare-left autoplay muted loop playsinline
+                    preload="auto"></video>
+                  <div class="compare-overlay">
+                    <video class="compare-video compare-video-right" data-compare-right autoplay muted loop playsinline
+                      preload="auto"></video>
+                  </div>
+                  <input class="compare-slider" data-compare-slider type="range" min="0" max="100" step="0.1" value="50"
+                    aria-label="Adjust static comparison split">
+                  <div class="compare-divider" aria-hidden="true">
+                    <div class="compare-divider-handle">
+                      <span class="compare-divider-handle-dot"></span>
+                    </div>
+                  </div>
+
+                  <div class="compare-pill compare-pill-left" data-left-label>3DGS</div>
+                  <div class="compare-pill compare-pill-right" data-right-label>Person360</div>
+                  <button class="compare-play-toggle" data-play-toggle type="button" aria-pressed="false">Pause</button>
+                  <div class="compare-helper-badge">Drag Divider</div>
+                </div>
+
+              </div>
+            </article>
+
+            <article class="comparison-subsection">
+              <div class="comparison-subsection-heading">
+                <p class="comparison-subsection-label">Dynamic Baselines</p>
+                <h4>Dynamic Method Comparisons</h4>
+              </div>
+
+              <div class="comparison-explorer" data-video-comparison data-comparison-group="dynamic"
+                data-default-scene="scene3">
+                <div class="comparison-topbar">
+                  <div class="video-group-header comparison-header-copy">
+                    <h3 data-scene-heading>Scene 3: dynamic-baseline comparison</h3>
+                    <p data-scene-description hidden>Comparison against dynamic reconstruction baselines on a mostly
+                      static
+                      portrait scene with subtle facial motion.</p>
+                  </div>
+                  <div class="comparison-tabs" data-scene-tabs role="tablist"
+                    aria-label="Select dynamic comparison scene"></div>
+                </div>
+
+                <div class="comparison-toolbar">
+                  <div class="comparison-toolbar-copy">
+                    <p class="comparison-eyebrow">Left half: baseline</p>
+                    <p class="comparison-instruction" hidden>Drag the divider while preserving the video's native wide
+                      frame,
+                      with the baseline on the left and Person360 fixed on the right.</p>
+                  </div>
+                  <div class="comparison-method-tabs" data-method-tabs role="tablist"
+                    aria-label="Select dynamic baseline method">
+                  </div>
+                </div>
+
+                <div class="video-compare-shell showcase-frame" data-compare-shell
+                  aria-label="Dynamic video comparison viewer">
+                  <video class="compare-video compare-video-left" data-compare-left autoplay muted loop playsinline
+                    preload="auto"></video>
+                  <div class="compare-overlay">
+                    <video class="compare-video compare-video-right" data-compare-right autoplay muted loop playsinline
+                      preload="auto"></video>
+                  </div>
+                  <input class="compare-slider" data-compare-slider type="range" min="0" max="100" step="0.1" value="50"
+                    aria-label="Adjust dynamic comparison split">
+                  <div class="compare-divider" aria-hidden="true">
+                    <div class="compare-divider-handle">
+                      <span class="compare-divider-handle-dot"></span>
+                    </div>
+                  </div>
+
+                  <div class="compare-pill compare-pill-left" data-left-label>4DGS</div>
+                  <div class="compare-pill compare-pill-right" data-right-label>Person360</div>
+                  <button class="compare-play-toggle" data-play-toggle type="button" aria-pressed="false">Pause</button>
+                  <div class="compare-helper-badge">Drag Divider</div>
+                </div>
+
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="result-videos ablation-study">
+          <div class="section-heading mini-heading">
+            <p class="section-label">Ablation Study</p>
+            <h3 class="title is-4">Ablation Study</h3>
+          </div>
+
+          <article class="comparison-subsection">
+            <div class="comparison-explorer ablation-explorer" data-ablation-viewer data-default-scene="edar">
+              <div class="comparison-topbar comparison-topbar-stacked">
+                <div class="video-group-header">
+                  <h3 data-ablation-heading>EDAR: environment-decoupled appearance regularization</h3>
+                  <p data-ablation-description hidden>Compare the full EDAR design against removing the module entirely
+                    or
+                    keeping
+                    only the bilateral-grid correction.</p>
+                </div>
+                <div class="comparison-tabs" data-ablation-tabs role="tablist" aria-label="Select ablation component">
+                </div>
+              </div>
+
+              <div class="video-compare-shell ablation-compare-shell showcase-frame" data-ablation-shell
+                aria-label="Ablation study comparison viewer">
+                <video class="compare-video ablation-video" data-ablation-video="base" autoplay muted loop playsinline
+                  preload="auto"></video>
+                <div class="ablation-overlay ablation-overlay-middle" data-ablation-overlay="middle">
+                  <video class="compare-video ablation-video" data-ablation-video="middle" autoplay muted loop
+                    playsinline preload="auto"></video>
+                </div>
+                <div class="ablation-overlay ablation-overlay-right" data-ablation-overlay="right">
+                  <video class="compare-video ablation-video" data-ablation-video="right" autoplay muted loop
+                    playsinline preload="auto"></video>
+                </div>
+
+                <button class="ablation-divider ablation-divider-a" data-ablation-divider="a" type="button"
+                  aria-label="Adjust first ablation split">
+                  <span class="compare-divider-handle">
+                    <span class="compare-divider-handle-dot"></span>
+                  </span>
+                </button>
+                <button class="ablation-divider ablation-divider-b" data-ablation-divider="b" type="button"
+                  aria-label="Adjust second ablation split">
+                  <span class="compare-divider-handle">
+                    <span class="compare-divider-handle-dot"></span>
+                  </span>
+                </button>
+
+                <div class="compare-pill compare-pill-left" data-ablation-label="0">w/o EDAR</div>
+                <div class="compare-pill compare-pill-middle" data-ablation-label="1">+</div>
+                <div class="compare-pill compare-pill-right" data-ablation-label="2">Person360</div>
+                <button class="compare-play-toggle" data-ablation-play-toggle type="button"
+                  aria-pressed="false">Pause</button>
+                <div class="compare-helper-badge" data-ablation-helper>Drag Dividers</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft-panel" id="viewer">
+      <div class="container is-max-desktop">
+        <div class="section-heading">
+          <p class="section-label">Viewer</p>
+          <h2 class="title is-3">Interactive Viewer Demos</h2>
+        </div>
+
+        <div class="viewer-grid">
+          <article class="viewer-card">
+            <div class="viewer-card-copy">
+              <h3>Mobile App</h3>
+            </div>
+            <video controls muted loop playsinline preload="metadata">
+              <source src="static/viewer/app.mp4" type="video/mp4">
+            </video>
+          </article>
+
+          <article class="viewer-card">
+            <div class="viewer-card-copy">
+              <h3>Desktop Software</h3>
+            </div>
+            <video controls muted loop playsinline preload="metadata">
+              <source src="static/viewer/software.mp4" type="video/mp4">
+            </video>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="columns is-centered">
+          <div class="column is-8">
+            <div class="content">
+              <p>
+                Our code and dataset will be open-sourced.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+</body>
+
+</html>
