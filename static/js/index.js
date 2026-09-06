@@ -216,6 +216,26 @@ function requestSafePlay(video) {
   }
 }
 
+function getVideoPoster(videoSource) {
+  if (!videoSource) {
+    return "";
+  }
+
+  return "static/images/posters/" + videoSource
+    .replace(/^static\/videos\//, "")
+    .replace(/^static\//, "")
+    .replace(/\.mp4(?:\?.*)?$/, ".jpg");
+}
+
+function setVideoSource(video, videoSource) {
+  if (!video) {
+    return;
+  }
+
+  video.poster = getVideoPoster(videoSource);
+  video.src = videoSource;
+}
+
 function syncVideoState(primary, secondary) {
   if (!primary || !secondary || primary.readyState < 2 || secondary.readyState < 2) {
     return;
@@ -374,12 +394,18 @@ function initVideoComparison(root) {
     loadToken += 1;
     const currentToken = loadToken;
 
+    shell.classList.add("is-loading");
+    shell.setAttribute("aria-busy", "true");
+
     function onVideoReady() {
       pendingReady -= 1;
 
       if (pendingReady !== 0 || currentToken !== loadToken) {
         return;
       }
+
+      shell.classList.remove("is-loading");
+      shell.setAttribute("aria-busy", "false");
 
       updateAspectRatio(leftVideo);
 
@@ -402,8 +428,8 @@ function initVideoComparison(root) {
     leftVideo.addEventListener("loadeddata", onVideoReady, { once: true });
     rightVideo.addEventListener("loadeddata", onVideoReady, { once: true });
 
-    leftVideo.src = baseline.src;
-    rightVideo.src = scene.ours.src;
+    setVideoSource(leftVideo, baseline.src);
+    setVideoSource(rightVideo, scene.ours.src);
 
     leftVideo.load();
     rightVideo.load();
@@ -641,12 +667,18 @@ function initAblationViewer(root) {
     const currentToken = loadToken;
     let pendingReady = visibleVideos.length;
 
+    shell.classList.add("is-loading");
+    shell.setAttribute("aria-busy", "true");
+
     function onVideoReady() {
       pendingReady -= 1;
 
       if (pendingReady !== 0 || currentToken !== loadToken) {
         return;
       }
+
+      shell.classList.remove("is-loading");
+      shell.setAttribute("aria-busy", "false");
 
       updateAspectRatio(visibleVideos[0]);
 
@@ -671,18 +703,18 @@ function initAblationViewer(root) {
       video.addEventListener("loadeddata", onVideoReady, { once: true });
     });
 
-    baseVideo.src = scene.tracks[0].src;
+    setVideoSource(baseVideo, scene.tracks[0].src);
     baseVideo.load();
 
     if (trackCount === 3) {
-      middleVideo.src = scene.tracks[1].src;
-      rightVideo.src = scene.tracks[2].src;
+      setVideoSource(middleVideo, scene.tracks[1].src);
+      setVideoSource(rightVideo, scene.tracks[2].src);
       middleVideo.load();
       rightVideo.load();
     } else {
       middleVideo.removeAttribute("src");
       middleVideo.load();
-      rightVideo.src = scene.tracks[1].src;
+      setVideoSource(rightVideo, scene.tracks[1].src);
       rightVideo.load();
     }
   }

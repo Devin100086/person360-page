@@ -1207,8 +1207,33 @@ pre {
   aspect-ratio: var(--video-aspect-ratio);
   margin: 0 auto;
   overflow: hidden;
-  background: #000;
+  background: linear-gradient(135deg, #eaf2f7 0%, #cfe3ec 100%);
   isolation: isolate;
+}
+
+.video-compare-shell::after {
+  position: absolute;
+  inset: auto 50% 50%;
+  z-index: 8;
+  display: none;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgb(255 255 255 / 0.82);
+  border-radius: 999px;
+  background: rgb(13 59 102 / 0.82);
+  box-shadow: 0 10px 24px rgb(13 59 102 / 0.2);
+  color: #fff;
+  content: "Loading comparison video…";
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  transform: translate(50%, 50%);
+}
+
+.video-compare-shell.is-loading::after {
+  display: block;
 }
 
 .compare-overlay {

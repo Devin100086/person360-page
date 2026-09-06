@@ -115,7 +115,8 @@
           <h2 class="title is-3">Demo</h2>
         </div>
         <figure class="showcase-frame demo-video-frame">
-          <video autoplay muted loop playsinline controls preload="metadata" aria-label="Person360 demo video">
+          <video autoplay muted loop playsinline controls preload="metadata" poster="static/images/posters/demo.jpg"
+            aria-label="Person360 demo video">
             <source src="static/videos/demo.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
@@ -402,7 +403,7 @@
                   </div>
                 </div>
 
-                <div class="video-compare-shell showcase-frame" data-compare-shell
+                <div class="video-compare-shell showcase-frame is-loading" data-compare-shell aria-busy="true"
                   aria-label="Static video comparison viewer">
                   <video class="compare-video compare-video-left" data-compare-left autoplay muted loop playsinline
                     preload="none"></video>
@@ -458,7 +459,7 @@
                   </div>
                 </div>
 
-                <div class="video-compare-shell showcase-frame" data-compare-shell
+                <div class="video-compare-shell showcase-frame is-loading" data-compare-shell aria-busy="true"
                   aria-label="Dynamic video comparison viewer">
                   <video class="compare-video compare-video-left" data-compare-left autoplay muted loop playsinline
                     preload="none"></video>
@@ -505,8 +506,8 @@
                 </div>
               </div>
 
-              <div class="video-compare-shell ablation-compare-shell showcase-frame" data-ablation-shell
-                aria-label="Ablation study comparison viewer">
+              <div class="video-compare-shell ablation-compare-shell showcase-frame is-loading" data-ablation-shell
+                aria-busy="true" aria-label="Ablation study comparison viewer">
                 <video class="compare-video ablation-video" data-ablation-video="base" autoplay muted loop playsinline
                   preload="none"></video>
                 <div class="ablation-overlay ablation-overlay-middle" data-ablation-overlay="middle">
@@ -556,7 +557,7 @@
             <div class="viewer-card-copy">
               <h3>Mobile App</h3>
             </div>
-            <video controls muted loop playsinline preload="metadata">
+            <video controls muted loop playsinline preload="metadata" poster="static/images/posters/viewer/app.jpg">
               <source src="static/viewer/app.mp4" type="video/mp4">
             </video>
           </article>
@@ -565,7 +566,7 @@
             <div class="viewer-card-copy">
               <h3>Desktop Software</h3>
             </div>
-            <video controls muted loop playsinline preload="metadata">
+            <video controls muted loop playsinline preload="metadata" poster="static/images/posters/viewer/software.jpg">
               <source src="static/viewer/software.mp4" type="video/mp4">
             </video>
           </article>
