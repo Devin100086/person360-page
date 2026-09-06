@@ -541,11 +541,6 @@ section[id] {
   box-shadow: 0 14px 28px rgb(22 43 67 / 0.26);
 }
 
-.quick-nav a.quick-resource-video {
-  background: linear-gradient(135deg, #e76f51 0%, #f4a261 100%);
-  box-shadow: 0 14px 28px rgb(231 111 81 / 0.25);
-}
-
 .quick-nav a.quick-resource:hover {
   transform: translateY(-3px);
   color: #fff;
@@ -557,10 +552,11 @@ section[id] {
   box-shadow: 0 18px 34px rgb(22 43 67 / 0.32);
 }
 
-.quick-nav a.quick-resource-video:hover {
-  background: linear-gradient(135deg, #d95d41 0%, #ef924f 100%);
-  border-color: transparent;
-  box-shadow: 0 18px 34px rgb(231 111 81 / 0.31);
+.quick-nav a.quick-resource.is-coming-soon,
+.quick-nav a.quick-resource.is-coming-soon:hover {
+  cursor: not-allowed;
+  opacity: 0.72;
+  transform: none;
 }
 
 .hero-action {
