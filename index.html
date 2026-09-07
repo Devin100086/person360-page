@@ -123,30 +123,7 @@
           <img src="static/images/person360/teaser.jpg" alt="Teaser image for Person360" loading="eager">
         </figure>
         <div class="content abstract-copy teaser-abstract">
-          Static 360-degree portrait reconstruction enables immersive free-viewpoint viewing of real human-centered
-          scenes.
-          However, directly applying 3D Gaussian Splatting (3DGS) to such captures often produces blurred facial details
-          due to
-          subtle facial motion, while exposure changes introduce cross-view appearance drift. We present Person360, a
-          diffusion-guided 3DGS framework that injects a scene-adaptive portrait prior into panoramic reconstruction.
-          Person360
-          first builds artifact-to-clean training pairs from a sparse 3DGS initialization and additional close-up
-          portrait views,
-          then fine-tunes a single-step diffusion model with identity-anchored reference conditioning. During
-          reconstruction, the
-          fine-tuned model provides iterative edit supervision that is refreshed according to the current 3DGS state,
-          preventing
-          fixed pseudo-targets from corrupting early geometry. To further stabilize real-scene optimization, we decouple
-          low-frequency appearance variation from intrinsic scene appearance using a bilateral appearance residual field
-          and
-          SfM-anchored sparse depth regularization. We also collect a real-world panoramic portrait dataset with 13
-          scenes both
-          single-person and multi-person settings, and build companion desktop software and mobile application for
-          collecting
-          close-up camera poses and viewing the scene on mobile devices. Experiments show that Person360 improves facial
-          sharpness, portrait quality, and cross-view consistency over representative baselines. The code and dataset
-          will be open
-          source.
+          Static 360-degree portrait reconstruction aims to recover human subjects together with their surrounding environment for free-viewpoint rendering. However, limited facial resolution, subtle subject motion, and cross-view exposure variations in panoramic captures often cause blurred facial details and appearance drift in conventional 3D Gaussian Splatting (3DGS). We present Person360, a diffusion-guided framework for consolidating inconsistent portrait observations into a coherent static 3DGS representation. For each scene, Person360 constructs artifact-observation training pairs from sparse 3DGS renderings and their corresponding real observations, and fine-tunes a single-step diffusion model with reference-portrait conditioning and identity supervision. The adapted model is integrated into 3DGS optimization through a render-edit-refresh strategy, which periodically regenerates supervision at additional close-up poses according to the evolving reconstruction, thereby mitigating error accumulation from fixed pseudo-targets. Bilateral-grid appearance correction and SfM-anchored sparse depth regularization further reduce exposure-induced appearance drift and stabilize scene geometry. We also introduce a 13-scene real-world 360-degree portrait dataset. Experimental results show that Person360 improves both global scene fidelity and local portrait quality over representative static, dynamic, and diffusion-enhanced 3DGS methods. The code and dataset will be released, and the project page is available at https://devin100086.github.io/person360-page.
         </div>
 
         <div class="teaser-highlights">
