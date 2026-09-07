@@ -236,6 +236,49 @@ function setVideoSource(video, videoSource) {
   video.src = videoSource;
 }
 
+function getBufferedPercent(video) {
+  if (!video || !Number.isFinite(video.duration) || video.duration <= 0 || !video.buffered.length) {
+    return null;
+  }
+
+  let bufferedEnd = 0;
+
+  for (let index = 0; index < video.buffered.length; index += 1) {
+    bufferedEnd = Math.max(bufferedEnd, video.buffered.end(index));
+  }
+
+  return Math.min(100, Math.round((bufferedEnd / video.duration) * 100));
+}
+
+function updateVideoLoadingProgress(shell, videos) {
+  const loadingLabel = shell.querySelector("[data-video-loading-label]");
+  const loadingProgress = shell.querySelector("[data-video-loading-progress]");
+  const loadingPercent = shell.querySelector("[data-video-loading-percent]");
+
+  if (!loadingLabel || !loadingProgress || !loadingPercent || !shell.classList.contains("is-loading")) {
+    return;
+  }
+
+  const bufferedPercents = videos.map(getBufferedPercent).filter(function (percent) {
+    return percent !== null;
+  });
+
+  if (!bufferedPercents.length) {
+    loadingLabel.textContent = "Connecting comparison videos…";
+    loadingProgress.removeAttribute("value");
+    loadingPercent.textContent = "Starting…";
+    return;
+  }
+
+  const averagePercent = Math.round(bufferedPercents.reduce(function (sum, percent) {
+    return sum + percent;
+  }, 0) / bufferedPercents.length);
+
+  loadingLabel.textContent = "Buffering comparison videos…";
+  loadingProgress.value = averagePercent;
+  loadingPercent.textContent = averagePercent + "% buffered";
+}
+
 function syncVideoState(primary, secondary) {
   if (!primary || !secondary || primary.readyState < 2 || secondary.readyState < 2) {
     return;
@@ -396,6 +439,7 @@ function initVideoComparison(root) {
 
     shell.classList.add("is-loading");
     shell.setAttribute("aria-busy", "true");
+    updateVideoLoadingProgress(shell, [leftVideo, rightVideo]);
 
     function onVideoReady() {
       pendingReady -= 1;
@@ -500,6 +544,14 @@ function initVideoComparison(root) {
 
     rightVideo.addEventListener(eventName, function () {
       syncVideoState(rightVideo, leftVideo);
+    });
+  });
+
+  ["loadstart", "loadedmetadata", "progress", "canplay", "waiting", "stalled"].forEach(function (eventName) {
+    [leftVideo, rightVideo].forEach(function (video) {
+      video.addEventListener(eventName, function () {
+        updateVideoLoadingProgress(shell, [leftVideo, rightVideo]);
+      });
     });
   });
 
@@ -669,6 +721,7 @@ function initAblationViewer(root) {
 
     shell.classList.add("is-loading");
     shell.setAttribute("aria-busy", "true");
+    updateVideoLoadingProgress(shell, visibleVideos);
 
     function onVideoReady() {
       pendingReady -= 1;
@@ -824,6 +877,15 @@ function initAblationViewer(root) {
       video.addEventListener(eventName, function () {
         const scene = getScene(currentSceneId);
         syncVideoCluster(video, getVisibleVideos(scene));
+      });
+    });
+  });
+
+  ["loadstart", "loadedmetadata", "progress", "canplay", "waiting", "stalled"].forEach(function (eventName) {
+    [baseVideo, middleVideo, rightVideo].forEach(function (video) {
+      video.addEventListener(eventName, function () {
+        const scene = getScene(currentSceneId);
+        updateVideoLoadingProgress(shell, getVisibleVideos(scene));
       });
     });
   });
